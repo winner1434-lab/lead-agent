@@ -1,0 +1,69 @@
+# ============================================================
+# 關鍵字比對表：用於「規則式」比對招募職缺與新聞，
+# 比對不到才交給 AI 做語意判斷，藉此節省 API 成本。
+# ============================================================
+
+job_titles:
+  crm:
+    - "CRM"
+    - "顧客關係管理"
+    - "會員經營"
+    - "CRM Manager"
+    - "CRM 主管"
+  customer_service:
+    - "客服主管"
+    - "客服經理"
+    - "Customer Service Manager"
+    - "顧客體驗"
+    - "客服團隊"
+  martech:
+    - "MarTech"
+    - "數位轉型"
+    - "行銷自動化"
+    - "Marketing Automation"
+    - "數據分析師"
+
+news_signals:
+  fundraising:
+    - "募資"
+    - "完成A輪"
+    - "完成B輪"
+    - "獲投資"
+    - "Series A"
+    - "Series B"
+    - "取得資金"
+  expansion:
+    - "展店"
+    - "海外拓展"
+    - "插旗"
+    - "拓點"
+    - "新據點"
+    - "進軍"
+  digital_transformation:
+    - "數位轉型"
+    - "導入AI"
+    - "導入CRM"
+    - "智慧客服"
+    - "AI 客服"
+
+# 用來判斷官網是否具備特定數位能力的原始碼特徵字串
+website_signatures:
+  line_oa:
+    - "line.me"
+    - "access.line.me"
+    - "liff.line.me"
+  crm_or_martech:
+    - "hubspot"
+    - "salesforce"
+    - "marketo"
+    - "hs-scripts.com"
+  ecommerce:
+    - "cart"
+    - "checkout"
+    - "shopline"
+    - "cyberbiz"
+    - "shopify"
+  membership:
+    - "member"
+    - "登入會員"
+    - "會員專區"

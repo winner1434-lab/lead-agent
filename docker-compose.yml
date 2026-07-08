@@ -1,0 +1,12 @@
+services:
+  lead-agent:
+    build: .
+    container_name: lead-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./companies.csv:/app/companies.csv:ro
+    # 如需要立即手動跑一次而不進常駐模式，可覆蓋 command：
+    # command: ["python", "main.py", "run-batch", "--input", "companies.csv"]

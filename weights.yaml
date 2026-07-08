@@ -1,0 +1,61 @@
+# ============================================================
+# Lead Scoring 權重設定
+# 調整這份檔案就能改變評分邏輯，不需要動任何程式碼。
+# ============================================================
+
+firmographic:
+  employees_gt_500: 15
+  employees_100_500: 10
+  employees_lt_50: 3
+  has_app: 10
+  has_line_oa: 15
+  has_membership: 10
+  has_crm: 10
+  has_ecommerce: 15
+
+buying_signal:
+  hiring_crm: 20
+  hiring_customer_service: 15
+  new_store: 15
+  fundraising: 20
+  overseas_expansion: 20
+  ai_news: 15
+
+pain:
+  # 客服量與 FAQ 量為 0-10 分，乘上這個係數
+  customer_service_volume_multiplier: 2
+  faq_volume_multiplier: 2
+
+digital_maturity:
+  high: 20
+  medium: 10
+  low: 0
+  unknown: 5
+
+contact:
+  found_ceo: 5
+  found_cmo: 10
+  found_crm_manager: 15
+  email_verified: 20
+  has_linkedin: 5
+
+# 各大類分數先各自 normalize 到 0-100，再依此權重加總
+category_weights:
+  firmographic: 0.25
+  buying_signal: 0.35
+  pain: 0.20
+  digital: 0.10
+  contact: 0.10
+
+# 各大類理論最高分（用於 normalize），依上面權重表加總得出
+category_max_scores:
+  firmographic: 88   # 15+10+10+15+10+15 大約區間，可依實際調整
+  buying_signal: 105
+  pain: 40
+  digital: 20
+  contact: 55
+
+thresholds:
+  high_priority: 75
+  medium_priority: 55
+  low_priority: 35
